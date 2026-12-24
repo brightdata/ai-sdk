@@ -32,15 +32,19 @@ describe('chatgpt tool', ()=>{
         const result = await t.execute({
             prompt: 'what is bright data',
             additional_prompt: 'include links',
-            country: 'US',
+            country: 'us',
             require_sources: true,
             web_search: true,
         });
-        assert.deepEqual(last_call, {
+        const {customOutputFields, ...options} = last_call.options;
+        const fields = customOutputFields.split('|');
+        assert.ok(fields.includes('answer_text_markdown'));
+        assert.ok(!fields.includes('answer_html'));
+        assert.deepEqual({input: last_call.input, options}, {
             input: [{
                 prompt: 'what is bright data',
                 additional_prompt: 'include links',
-                country: 'us',
+                country: 'US',
                 require_sources: true,
                 web_search: true,
             }],

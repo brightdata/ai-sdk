@@ -5,6 +5,21 @@ import {get_brightdata_api_key} from './env';
 import {format_tool_result, resolve_snapshot_result}
     from './snapshot_resolver';
 
+// the full record includes the raw page html, over 1M characters
+const OUTPUT_FIELDS = [
+    'url',
+    'prompt',
+    'answer_text_markdown',
+    'additional_prompt',
+    'additional_answer_text_markdown',
+    'model',
+    'web_search_triggered',
+    'web_search_query',
+    'citations',
+    'links_attached',
+    'search_sources',
+].join('|');
+
 interface ChatgptOptions {
     api_key?: string;
     format?: 'json' | 'jsonl';
@@ -44,13 +59,15 @@ export const chatgpt = (opt: ChatgptOptions = {})=>{
                     [{
                         prompt,
                         additional_prompt,
-                        country: country?.toLowerCase(),
+                        // this scraper rejects lowercase country codes
+                        country: country?.toUpperCase(),
                         require_sources,
                         web_search,
                     }],
                     {
                         format: opt.format || 'json',
                         async: false,
+                        customOutputFields: OUTPUT_FIELDS,
                     },
                 );
                 const resolved_result = await resolve_snapshot_result(

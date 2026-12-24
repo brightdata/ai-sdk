@@ -81,7 +81,7 @@ The model will autonomously decide when to search the web and when to scrape spe
 | `search` | Search Google, Bing, or Yandex | `query`, `search_engine`, `country` |
 | `amazon_product` | Get Amazon product details, pricing, and reviews | `url`, `zipcode` |
 | `linkedin_profile` | Collect LinkedIn profile data | `urls` (array) |
-| `linkedin_jobs` | Discover LinkedIn job postings | `location`, `keyword`, `country` |
+| `linkedin_jobs` | Discover LinkedIn job postings | `location`, `keyword`, `country`, `limit` |
 | `instagram_profile` | Fetch Instagram profile info and posts | `url` |
 | `facebook_profile` | Collect Facebook profile data | `url` |
 | `chatgpt` | Collect ChatGPT responses with optional web search | `prompt`, `web_search` |
@@ -133,7 +133,7 @@ export async function POST(req: Request) {
         prompt,
     });
 
-    return result.toDataStreamResponse();
+    return result.toUIMessageStreamResponse();
 }
 ```
 
@@ -205,6 +205,9 @@ Every tool factory accepts an options object. Common options:
 **`search()`** also accepts:
 - `search_engine` — `'google'` | `'bing'` | `'yandex'` (default: `'google'`)
 
+**`linkedin_jobs()`** also accepts:
+- `limit` — maximum number of jobs to return per search (default: `10`)
+
 **`linkedin_profile()`** and **`facebook_profile()`** also accept:
 - `format` — `'json'` | `'jsonl'`
 
@@ -215,8 +218,8 @@ Every tool factory accepts an options object. Common options:
 
 ## Requirements
 
-- Node.js 18+
-- [Vercel AI SDK](https://www.npmjs.com/package/ai) v5 or v6
+- Node.js 18+ (AI SDK v7 itself needs Node.js 22+)
+- [Vercel AI SDK](https://www.npmjs.com/package/ai) v5, v6 or v7
 - [Zod](https://www.npmjs.com/package/zod) v4+
 - A [Bright Data](https://brightdata.com/cp) API key
 

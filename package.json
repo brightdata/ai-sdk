@@ -1,6 +1,6 @@
 {
     "name": "@brightdata/ai-sdk",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "description": "Bright Data tools for Vercel AI SDK - scrape, search, and dataset collection",
     "type": "module",
     "main": "./dist/index.js",
@@ -40,7 +40,7 @@
         "type": "git",
         "url": "git+https://github.com/brightdata/ai-sdk.git"
     },
-    "homepage": "https://docs.brightdata.com/scraping-automation/ai-integrations/ai-sdk",
+    "homepage": "https://docs.brightdata.com/integrations/vercel-ai-sdk",
     "bugs": {
         "url": "https://github.com/brightdata/ai-sdk/issues"
     },
@@ -48,7 +48,7 @@
         "@brightdata/sdk": "^0.2.0"
     },
     "peerDependencies": {
-        "ai": "^5.0.0 || ^6.0.0",
+        "ai": "^5.0.0 || ^6.0.0 || ^7.0.0",
         "zod": "^4.0.0"
     },
     "engines": {

@@ -5,8 +5,11 @@ import {get_brightdata_api_key} from './env';
 import {format_tool_result, resolve_snapshot_result}
     from './snapshot_resolver';
 
+const DEFAULT_LIMIT = 10;
+
 interface LinkedinJobsOptions {
     api_key?: string;
+    limit?: number;
 }
 
 export const linkedin_jobs = (opt: LinkedinJobsOptions = {})=>{
@@ -22,6 +25,8 @@ export const linkedin_jobs = (opt: LinkedinJobsOptions = {})=>{
             .describe('Job title or keyword'),
         country: z.string().length(2).optional()
             .describe('Country code'),
+        limit: z.number().int().positive().optional()
+            .describe('Maximum number of jobs to return'),
     });
     return tool({
         description: 'Search for LinkedIn job postings by location and'
@@ -31,7 +36,14 @@ export const linkedin_jobs = (opt: LinkedinJobsOptions = {})=>{
             location,
             keyword,
             country,
+            limit,
         }: z.infer<typeof input_schema>)=>{
+            // the sdk drops limitPerInput unless async is set
+            const dataset_opt = {
+                format: 'json' as const,
+                async: true,
+                limitPerInput: limit || opt.limit || DEFAULT_LIMIT,
+            };
             try {
                 const result = await client.datasets.linkedin.discoverJobs(
                     [{
@@ -39,9 +51,7 @@ export const linkedin_jobs = (opt: LinkedinJobsOptions = {})=>{
                         keyword,
                         country: country?.toLowerCase(),
                     }],
-                    {
-                        format: 'json',
-                    },
+                    dataset_opt,
                 );
                 const resolved_result = await resolve_snapshot_result(
                     client,
