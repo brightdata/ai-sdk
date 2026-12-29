@@ -218,7 +218,7 @@ Every tool factory accepts an options object. Common options:
 
 ## Requirements
 
-- Node.js 18+ (AI SDK v7 itself needs Node.js 22+)
+- Node.js 20+ (AI SDK v7 itself needs Node.js 22+)
 - [Vercel AI SDK](https://www.npmjs.com/package/ai) v5, v6 or v7
 - [Zod](https://www.npmjs.com/package/zod) v4+
 - A [Bright Data](https://brightdata.com/cp) API key

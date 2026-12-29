@@ -1,6 +1,6 @@
 {
     "name": "@brightdata/ai-sdk",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": "Bright Data tools for Vercel AI SDK - scrape, search, and dataset collection",
     "type": "module",
     "main": "./dist/index.js",
@@ -52,7 +52,7 @@
         "zod": "^4.0.0"
     },
     "engines": {
-        "node": ">=18.0.0"
+        "node": ">=20.0.0"
     },
     "publishConfig": {
         "registry": "https://registry.npmjs.org",
